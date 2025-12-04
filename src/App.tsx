@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Send, Clock, CheckCircle, XCircle, Copy, History, Folder, ChevronLeft, ChevronRight, Zap, Settings, User, Code, FileText, Sun, Moon, Palette, Bell, Shield, Star, ArrowRight, Play, Shield as ShieldIcon, Zap as ZapIcon, Globe, Database, BarChart3, Users, Check, Sparkles, LogOut } from 'lucide-react'
+import { Send, Clock, CheckCircle, XCircle, Copy, History, Folder, ChevronLeft, ChevronRight, Zap, Settings, User, Code, FileText, Sun, Moon, Palette, Bell, Shield, ArrowRight, Play, Shield as ShieldIcon, Zap as ZapIcon, Globe, Database, BarChart3, Users, Sparkles, LogOut } from 'lucide-react'
 import { createClient } from '@supabase/supabase-js'
 import { Auth } from '@supabase/auth-ui-react'
 import { ThemeSupa } from '@supabase/auth-ui-shared'
@@ -57,7 +57,7 @@ function AuthUI({ theme, toggleTheme }: { theme: 'dark' | 'light', toggleTheme: 
 }
 
 function App() {
-  const [currentView, setCurrentView] = useState<'landing' | 'app' | 'auth' | 'history'>('landing');
+  const [currentView, setCurrentView] = useState<'landing' | 'app' | 'history'>('landing');
   const [user, setUser] = useState<SupabaseUser | null>(null);
   const [url, setUrl] = useState('');
   const [method, setMethod] = useState('GET');
@@ -91,7 +91,6 @@ function App() {
   const [editHeaders, setEditHeaders] = useState('');
   const [editBody, setEditBody] = useState('');
   const [outputFormat, setOutputFormat] = useState('json');
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const [showSaveToCollection, setShowSaveToCollection] = useState(false);
   const [selectedCollectionForSave, setSelectedCollectionForSave] = useState<any>(null);
   const [requestName, setRequestName] = useState('');
@@ -262,7 +261,7 @@ function App() {
     getUser();
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
+      (_event, session) => {
         setUser(session?.user ?? null);
         // If user just logged in, make sure we're on the app view
         if (session?.user && currentView === 'landing') {
@@ -792,7 +791,7 @@ const loadCollectionRequest = (request: any) => {
   }
 
   // History View
-  if (currentView === 'history') {
+  if ((currentView as any) === 'history') {
     return (
       <div className={`min-h-screen ${theme === 'dark' ? 'bg-gradient-to-br from-slate-900 via-blue-900 via-purple-900 to-slate-900' : 'bg-gradient-to-br from-blue-50 via-indigo-50 via-purple-50 to-blue-50'} transition-all duration-700 relative`}>
         {/* Background Pattern */}
